@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tour de Friendship — Robert &amp; Martin</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Oswald:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="hero__top">
+          <div class="hero__logo-wrap">
+            <img
+              class="hero__logo"
+              src="assets/tour_de_friendship_logo.png"
+              alt="Tour de Friendship Logo"
+            />
+          </div>
+          <div class="hero__title">
+            <p class="eyebrow">Tour de Friendship</p>
+            <h1>Robert &amp; Martin</h1>
+            <p class="subtitle">
+              3 Tage. 1 Runde. Ohne Autobahnen.
+            </p>
+          </div>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <p class="stat__value">~500 km</p>
+            <p class="stat__label">Gesamtdistanz</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">3</p>
+            <p class="stat__label">Etappen</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">Panorama</p>
+            <p class="stat__label">Routenprofil</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section__header">
+          <h2>Tourverlauf</h2>
+          <p>
+            Eine gemütliche Alpenrunde mit Fokus auf Panoramastra&szlig;en und
+            Seeabschnitten. Die Route ist bewusst autobahnfrei geplant.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Tag 1</h3>
+            <p class="card__route">
+              Gai&szlig;au &rarr; Landeck &rarr; Reschenpass &rarr; Meran
+            </p>
+            <p class="card__meta">~170 km</p>
+            <ul class="card__details">
+              <li>Start in Gai&szlig;au, locker einrollen Richtung Landeck.</li>
+              <li>Ab Landeck stetiger Anstieg zum Reschenpass.</li>
+              <li>Zwischenstopp: Aussichtspunkt oberhalb Pfunds.</li>
+              <li>Pause am Reschensee mit Blick auf den Kirchturm.</li>
+              <li>Zwischenstopp: Panorama am Haidersee.</li>
+              <li>Lange Abfahrt nach Meran, Ankunft am Nachmittag.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tag 2</h3>
+            <p class="card__route">
+              Meran &rarr; Rovereto &rarr; Ballino &rarr; Ledrosee &rarr; Riva
+            </p>
+            <p class="card__meta">~150 km</p>
+            <ul class="card__details">
+              <li>Ruhiger Start entlang des Etschtals Richtung Rovereto.</li>
+              <li>Zwischenstopp: Blick auf die Weinberge oberhalb von Rovereto.</li>
+              <li>Kurviger Abschnitt zum Ballino-Plateau.</li>
+              <li>Mittagspause am Ledrosee.</li>
+              <li>Zwischenstopp: Uferpromenade mit Blick auf den Gardasee.</li>
+              <li>Letzte Kurven hinab nach Riva del Garda.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tag 3</h3>
+            <p class="card__route">
+              Riva &rarr; Rovereto &rarr; Reschenpass &rarr; Landeck &rarr;
+              Gai&szlig;au
+            </p>
+            <p class="card__meta">~180 km</p>
+            <ul class="card__details">
+              <li>Fr&uuml;her Start, zur&uuml;ck &uuml;ber Rovereto ins Etschtal.</li>
+              <li>Zwischenstopp: Aussichtspunkt im Vinschgau.</li>
+              <li>Gegenmittag erneut &uuml;ber den Reschenpass.</li>
+              <li>Zwischenstopp: Fotostopp am Reschensee.</li>
+              <li>R&uuml;ckfahrt nach Landeck mit Panoramablicken.</li>
+              <li>Letzter Abschnitt zur&uuml;ck nach Gai&szlig;au.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section map-section">
+        <div class="section__header">
+          <h2>Karten&uuml;bersicht</h2>
+          <p>
+            Markierte Etappen mit Zwischenstopps. Die farbigen Linien zeigen die
+            Tagesrouten.
+          </p>
+        </div>
+        <div id="map" class="map"></div>
+        <div class="legend">
+          <span class="legend__item">
+            <span class="legend__swatch legend__swatch--day1"></span>Tag 1
+          </span>
+          <span class="legend__item">
+            <span class="legend__swatch legend__swatch--day2"></span>Tag 2
+          </span>
+          <span class="legend__item">
+            <span class="legend__swatch legend__swatch--day3"></span>Tag 3
+          </span>
+        </div>
+      </section>
+
+      <section class="section info-section">
+        <div class="info">
+          <h2>Fahrstil</h2>
+          <p>
+            Entspannte Etappen mit Fokus auf Panoramastra&szlig;en und
+            Seeabschnitte, bewusst autobahnfrei geplant.
+          </p>
+        </div>
+        <div class="info">
+          <h2>Highlights</h2>
+          <ul class="highlights">
+            <li>Reschenpass mit Panorama auf den Reschensee.</li>
+            <li>Meran und das Etschtal als ruhiger Zwischenstopp.</li>
+            <li>Ledrosee und Riva del Garda als Tagesabschluss am Wasser.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>Tour de Friendship &mdash; Robert &amp; Martin</p>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
