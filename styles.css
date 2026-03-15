@@ -7,6 +7,7 @@
   --mist: #9da1a1;
   --rust: #95502c;
   --sand: #ae8f51;
+  --honda-red: #984e2b;
 }
 
 * {
@@ -50,9 +51,9 @@ main {
 }
 
 .hero__logo {
-  width: min(1040px, 96vw);
-  height: auto;
-  object-fit: contain;
+  width: 100%;
+  height: fit-content;
+  object-fit: fill;
   filter: none;
 }
 
@@ -62,13 +63,23 @@ main {
   letter-spacing: 0.2em;
   font-size: 12px;
   margin: 0 0 4px;
-  color: var(--rust);
+  color: var(--honda-red);
 }
 
 .hero__title h1 {
   font-size: clamp(32px, 4vw, 52px);
   margin: 0;
   color: var(--navy);
+}
+
+.hero__title h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 12px auto 0;
+  background: var(--honda-red);
+  border-radius: 999px;
 }
 
 .subtitle {
@@ -79,15 +90,21 @@ main {
 
 .hero__stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .stat {
+  display: grid;
+  align-content: center;
+  gap: 6px;
   padding: 16px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.8);
   border: 1px solid rgba(13, 35, 58, 0.08);
+  min-height: 90px;
+  text-align: center;
 }
 
 .stat__value {
@@ -95,12 +112,76 @@ main {
   margin: 0;
   font-weight: 600;
   color: var(--deep-blue);
+  line-height: 1.1;
+}
+
+.stat__value--icon {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stat__icon {
+  width: min(100px, 60%);
+  height: 30px;
+}
+
+.stat__icon-line {
+  fill: none;
+  stroke: var(--sand);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stat__icon-dot {
+  fill: var(--honda-red);
+}
+
+.stat__value--panorama {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.stat__panorama {
+  width: min(100px, 60%);
+  height: 32px;
+}
+
+.panorama__ridge {
+  fill: none;
+  stroke: var(--deep-blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.panorama__ridge--back {
+  stroke: var(--mist);
+}
+
+.panorama__ridge--mid {
+  stroke: var(--sand);
+}
+
+.panorama__ridge--front {
+  stroke: var(--honda-red);
 }
 
 .stat__label {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--mist);
   font-size: 14px;
+  line-height: 1.2;
 }
 
 .section {
@@ -137,7 +218,7 @@ main {
 .card h3 {
   margin: 0 0 12px;
   font-size: 20px;
-  color: var(--rust);
+  color: var(--honda-red);
 }
 
 .card__route {
@@ -200,7 +281,7 @@ main {
 }
 
 .legend__swatch--day1 {
-  background: var(--rust);
+  background: var(--honda-red);
 }
 
 .legend__swatch--day2 {
@@ -241,13 +322,114 @@ main {
   color: var(--mist);
 }
 
+@media (max-width: 900px) {
+  main {
+    padding: 32px 18px 20px;
+  }
+
+  .hero {
+    padding: 20px;
+  }
+
+  .hero__logo {
+    width: min(900px, 94vw);
+  }
+
+  .hero__stats {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .map {
+    height: 360px;
+  }
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 28px 16px 18px;
+  }
+
+  .hero {
+    border-radius: 20px;
+  }
+
+  .hero__title h1 {
+    font-size: clamp(30px, 7vw, 44px);
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .hero__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    min-height: 84px;
+  }
+
+  .stat__value--icon,
+  .stat__value--panorama {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+
+  .stat__icon,
+  .stat__panorama {
+    width: min(180px, 70%);
+  }
+
+  .section {
+    margin-top: 36px;
+    gap: 20px;
+  }
+
+  .section__header h2 {
+    font-size: 24px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .map-section {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .map {
+    height: 300px;
+  }
+
+  .legend {
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero__logo {
+    width: 100%;
+  }
+
+  .stat {
+    padding: 14px;
+  }
+
+  .stat__icon,
+  .stat__panorama {
+    width: 100%;
+  }
+}
+
 @media (max-width: 720px) {
   main {
     padding: 24px 16px 16px;
   }
 
   .hero__logo {
-    width: min(840px, 98vw);
+    width: 100%;
   }
 
   .hero__stats {
